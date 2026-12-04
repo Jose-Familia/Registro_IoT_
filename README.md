@@ -31,7 +31,7 @@ Los SVG y PDF se pueden ampliar sin pérdida. Para editar la composición con ic
 
 Los iconos AWS se obtuvieron del paquete oficial de Architecture Icons 07312026: https://aws.amazon.com/architecture/icons/. La fuente se documenta en `diagramas/iconos/FUENTE.md`. Los recursos de AWS conservan sus colores; MongoDB usa un símbolo genérico de base de datos con su nombre explícito.
 
-Revisión visual 1.1: 4 de diciembre de 2026. El PDF principal incorpora un anexo con los seis diagramas en formato horizontal. No se ha implementado ningún servicio.
+Revisión visual 1.1: El PDF principal incorpora un anexo con los seis diagramas en formato horizontal. No se ha implementado ningún servicio.
 
 ## Qué no contiene
 
@@ -39,5 +39,4 @@ No incluye firmware, frontend, backend, Terraform, credenciales, recursos cloud 
 
 ## Fuentes
 
-Las referencias primarias de AWS y MongoDB están en la última sección del documento y de su versión Markdown. Fecha de reconstrucción: 3 de diciembre de 2026; no se indicó la fecha original del proyecto.
-# Registro_IoT_
+Las referencias primarias de AWS y MongoDB están en la última sección del documento y de su versión Markdown. 
