@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant T as Terminal
+  participant I as IoT y SQS
+  participant L as Lambda ingesta
+  participant M as MongoDB Atlas
+  participant X as Exportador y S3
+  T->>T: Guardar evento con ID estable
+  T->>I: Publicar lectura MQTT QoS 1
+  I-->>T: PUBACK de transporte
+  I->>L: Entregar evento, posiblemente repetido
+  L->>M: Consultar ID y validar sesión
+  alt Evento nuevo válido
+    L->>M: Commit de evento, asistencia y outbox
+  else Duplicado
+    M-->>L: Resultado original
+  end
+  L-->>I: ACK de aplicación tras resultado durable
+  I-->>T: Confirmado, rechazado o en revisión
+  T->>T: Retirar evento del buffer
+  X->>M: Reclamar trabajo pendiente al siguiente ciclo
+  X->>X: Generar y publicar Excel inmutable
+  X->>M: Confirmar manifiesto y trabajos cubiertos

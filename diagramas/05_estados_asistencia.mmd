@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> SinMarcas
+  SinMarcas --> EnClase: Entrada válida
+  EnClase --> ParCompleto: Salida coherente
+  SinMarcas --> EnRevision: Salida aislada
+  EnRevision --> ParCompleto: Entrada tardía válida y recálculo
+  SinMarcas --> Ausente: Cierre más gracia
+  EnClase --> Incompleta: Cierre más gracia
+  Ausente --> EnClase: Entrada offline aceptada y revisión de cierre
+  Incompleta --> ParCompleto: Salida offline aceptada
+  ParCompleto --> EnRevision: Conflicto o corrección auditada

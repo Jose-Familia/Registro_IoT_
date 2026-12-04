@@ -1,0 +1,16 @@
+flowchart TD
+  U["Docente o coordinación"] --> C["CloudFront HTTPS"]
+  C -->|"OAC"| S["S3 estático privado: origen REST"]
+  U --> A["Cognito: inicio de sesión"]
+  U -->|"Access token"| G["API Gateway HTTP API: JWT y scopes"]
+  subgraph V["VPC de aplicación: subredes privadas en dos AZ"]
+    L["Lambda API, ingesta, Excel y sesiones: roles separados"]
+    P["Interface endpoint Atlas"]
+    E["Endpoints: Secrets, IoT data y S3 gateway"]
+    L --> P
+    L --> E
+  end
+  G --> L
+  P --> M["MongoDB Atlas en su VPC gestionada"]
+  E --> X["S3 privado de reportes"]
+  U -. "Descarga temporal autorizada" .-> X

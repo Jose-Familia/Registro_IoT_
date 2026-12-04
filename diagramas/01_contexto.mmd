@@ -1,0 +1,6 @@
+flowchart TD
+  E["Estudiante y carnet RFID/NFC"] --> T["Terminal: entrada o salida"]
+  T <-->|"Lectura y confirmación"| S["Sistema de asistencia AWS + MongoDB"]
+  C["Catálogo académico"] --> S
+  P["Docente y coordinación"] <-->|"Portal autenticado"| S
+  S --> X["Excel periódico"]

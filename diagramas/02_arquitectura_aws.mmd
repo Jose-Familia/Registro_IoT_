@@ -1,0 +1,15 @@
+flowchart TD
+  T["Terminal RFID/NFC y buffer local"] -->|"MQTT sobre TLS"| I["AWS IoT Core"]
+  I --> R["IoT Rule: identidad confiable"]
+  R --> Q["SQS Standard"]
+  Q --> L["Lambda: validación e ingesta"]
+  Q -. "Fallos técnicos" .-> D["SQS DLQ"]
+  L -->|"Transacción"| M["MongoDB Atlas: eventos + asistencia + outbox"]
+  L -. "ACK tras commit" .-> I
+  I -. "Confirmación de aplicación" .-> T
+  E["EventBridge: cada minuto"] --> X["Lambda de exportación"]
+  E --> C["Lambda de sesiones: inicializar y cerrar"]
+  C -->|"Estados y outbox"| M
+  M -->|"Outbox pendiente"| X
+  X --> S["S3 privado: Excel por revisión"]
+  X -->|"Después de publicar"| A["Manifiesto y outbox en MongoDB"]

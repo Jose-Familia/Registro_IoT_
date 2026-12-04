@@ -1,0 +1,31 @@
+{
+  "title": "Registro estudiantil IoT en AWS - Arquitectura de soluciones",
+  "status": "design_only",
+  "reconstructed_date": "2026-12-03",
+  "pages": 25,
+  "sections": [
+    "01 / Resumen, alcance y supuestos",
+    "02 / Requisitos y trazabilidad",
+    "03 / Captura física e IoT",
+    "04 / Arquitectura AWS: captura y Excel",
+    "05 / Portal, datos y límites de red",
+    "06 / Flujo de una lectura y confirmación",
+    "07 / Reglas de asistencia y estados",
+    "08 / Modelo lógico en MongoDB",
+    "09 / Contrato de lectura y semántica temporal",
+    "10 / Excel paralelo y consistencia",
+    "11 / Interfaz de consulta: especificación",
+    "12 / Seguridad y protección de los datos",
+    "13 / Disponibilidad, recuperación y monitoreo",
+    "14 / Capacidad y modelo de costos",
+    "15 / Decisiones de arquitectura y alternativas",
+    "16 / Plan de validación, sin ejecución",
+    "17 / Etapas futuras y ficha para portafolio",
+    "18 / Fuentes técnicas y glosario"
+  ],
+  "diagrams": 6,
+  "diagram_pages": 6,
+  "visual_revision": "1.1",
+  "visual_revision_date": "2026-12-04",
+  "diagram_editable": "diagramas/Registro_Estudiantil_AWS.drawio"
+}

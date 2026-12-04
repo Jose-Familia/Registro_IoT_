@@ -1,0 +1,13 @@
+erDiagram
+  STUDENTS ||--o{ CARDS : posee
+  STUDENTS ||--o{ ENROLLMENTS : inscribe
+  SECTIONS ||--o{ ENROLLMENTS : recibe
+  SECTIONS ||--o{ SESSIONS : programa
+  SESSIONS ||--o{ SCAN_EVENTS : contextualiza
+  DEVICES ||--o{ SCAN_EVENTS : produce
+  CARDS ||--o{ SCAN_EVENTS : identifica
+  STUDENTS ||--o{ ATTENDANCE : acumula
+  SESSIONS ||--o{ ATTENDANCE : resume
+  ATTENDANCE ||--o{ EXPORT_OUTBOX : requiere
+  REPORTS ||--o{ EXPORT_OUTBOX : cubre
+  ATTENDANCE ||--o{ AUDIT_LOG : documenta
